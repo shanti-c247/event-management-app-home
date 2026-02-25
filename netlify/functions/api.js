@@ -7,7 +7,7 @@ const api = express();
 
 // resolution of cross origin issues
 const corsOption = {
-    origin: process.env.FRONT_APP_LOCAL_URL, // Allows all origins
+    origin: process.env.FRONT_APP_URL, // Allows all origins
     methods: 'GET,POST,PUT,PATCH,DELETE',
     credentials: true,
     // exposedHeaders: ["x-auth-token", "authorization"],

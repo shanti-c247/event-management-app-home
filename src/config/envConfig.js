@@ -9,16 +9,16 @@ const APP_NAME = process.env.APP_NAME
 const DATABASE_URI = process.env.DATABASE_URI || '';
 const PORT = process.env.PORT || '';
 const FRONT_END_GOOGLE_CALLBACK = process.env.FRONT_END_GOOGLE_CALLBACK;
-const FRONT_APP_LOCAL_URL = process.env.FRONT_APP_LOCAL_URL;
+const FRONT_APP_URL = process.env.FRONT_APP_URL;
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '';
 const GOOGLE_SECRET_ID = process.env.GOOGLE_SECRET_ID || '';
 const ORGANIZATION_DOMAIN = process.env.ORGANIZATION_DOMAIN;
 
 
-let FRONT_APP_URL
-if (PORT === '8000') {
-    FRONT_APP_URL = process.env.FRONT_APP_LOCAL_URL
-}
+// let FRONT_APP_URL
+// if (PORT === '8000') {
+//     FRONT_APP_URL = process.env.FRONT_APP_LOCAL_URL
+// }
 export {
     APP_NAME,
     DATABASE_URI,
@@ -27,6 +27,5 @@ export {
     FRONT_END_GOOGLE_CALLBACK,
     GOOGLE_CLIENT_ID,
     GOOGLE_SECRET_ID,
-    FRONT_APP_LOCAL_URL,
     ORGANIZATION_DOMAIN
 }

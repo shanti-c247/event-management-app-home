@@ -8,6 +8,7 @@ import { memberService } from "../services/index.js";
 const verifyMemberLogin = async (req, res) => {
     try {
         const data = await memberService.verifyMemberLogin(req.body);
+        
         res.status(statusCodeConstant.OK).json(data)
     } catch (error) {
         console.error("Error while login--", error);

@@ -9,7 +9,7 @@ const app = express();
 
 // resolution of cross origin issues
 const corsOption = {
-    origin: process.env.FRONT_APP_LOCAL_URL.split(","),
+    origin: process.env.FRONT_APP_URL.split(","),
     methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
     credentials: true,
     // exposedHeaders: ["x-auth-token", "authorization"],
@@ -28,7 +28,7 @@ app.use(express.text({ type: 'text/html' }));
 /**
  * Using the app to use our all routes
  */
-app.use('/', router)
+app.use('/api', router)
 
 /**
  * Creating the server using express on the Specific code 

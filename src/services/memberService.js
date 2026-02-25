@@ -8,11 +8,13 @@ import { messages } from "../common/messages.js";
 import { messageConstant, sortingConstant, statusCodeConstant } from "../common/constant.js";
 import { errorHandler } from "../common/errorHandler.js";
 import { getPagination, getPagingData } from "../helpers/paginationHelper.js";
+
 /**
  * This service is use for to verify the member login
  * @param {*} auth 
  * @returns 
  */
+
 const verifyMemberLogin = async (auth) => {
     try {
         // Getting code from the frontend
@@ -20,7 +22,7 @@ const verifyMemberLogin = async (auth) => {
         const oauth2Client = new google.auth.OAuth2(
             GOOGLE_CLIENT_ID,
             GOOGLE_SECRET_ID,
-            `${FRONT_APP_URL}${FRONT_END_GOOGLE_CALLBACK}`    //'postmessage' // we can pass here redirect_url as well, but as we are doing it by the google login popup so its not required
+            `${FRONT_APP_URL}/${FRONT_END_GOOGLE_CALLBACK}`    //'postmessage' // we can pass here redirect_url as well, but as we are doing it by the google login popup so its not required
         );
 
         /**
@@ -37,9 +39,10 @@ const verifyMemberLogin = async (auth) => {
         const payload = userInfo.getPayload();
         const getUserDetail = await memberModel.findOne({ email: payload.email, isLoginAccess: true })
         const isVerifiedUser = payload.email.includes(ORGANIZATION_DOMAIN) // Check with only {{chapter247.com}} organization email will login
-        /**
+        /**"shanti.c@chapter247.com".includes('chapter247.com')
          * {{payload.hd}} should be 'chapter247.com' to check only this organization will work
          */
+
         if (getUserDetail && payload.hd === ORGANIZATION_DOMAIN && isVerifiedUser) {
             /** update google picture of logedin user  */
             await memberModel.findOneAndUpdate({ _id: getUserDetail._id },
